@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מערכת ניהול מלון - Hotel Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-hotel"></i> מערכת ניהול מלון</h1>
+            <p><i class="fas fa-chart-line"></i> Hotel Management System</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="rooms">
+                <i class="fas fa-bed"></i> חדרים
+            </button>
+            <button class="tab-btn" data-tab="guests">
+                <i class="fas fa-users"></i> אורחים
+            </button>
+            <button class="tab-btn" data-tab="reservations">
+                <i class="fas fa-calendar-check"></i> הזמנות
+            </button>
+            <button class="tab-btn" data-tab="transactions">
+                <i class="fas fa-money-bill-wave"></i> עסקאות
+            </button>
+            <button class="tab-btn" data-tab="diary">
+                <i class="fas fa-book"></i> יומן
+            </button>
+            <button class="tab-btn" data-tab="drinks">
+                <i class="fas fa-glass-martini-alt"></i> משקאות
+            </button>
+            <button class="tab-btn" data-tab="reports">
+                <i class="fas fa-chart-bar"></i> דוחות
+            </button>
+        </nav>
+
+        <!-- Rooms Tab -->
+        <div id="rooms" class="tab-content active">
+            <div class="controls">
+                <button class="btn btn-success" onclick="openCheckIn()">
+                    <i class="fas fa-sign-in-alt"></i> צ'ק אין
+                </button>
+                <button class="btn btn-danger" onclick="openCheckOut()">
+                    <i class="fas fa-sign-out-alt"></i> צ'ק אאוט
+                </button>
+                <button class="btn btn-info" onclick="editRoom()">
+                    <i class="fas fa-edit"></i> ערוך חדר
+                </button>
+                <button class="btn btn-warning" onclick="changeRoomStatus()">
+                    <i class="fas fa-cog"></i> סטטוס חדר
+                </button>
+                <button class="btn btn-secondary" onclick="refreshRooms()">
+                    <i class="fas fa-sync-alt"></i> רענן
+                </button>
+            </div>
+            <div class="table-container">
+                <table id="roomsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> מספר חדר</th>
+                            <th><i class="fas fa-info-circle"></i> סוג חדר</th>
+                            <th><i class="fas fa-tag"></i> סטטוס</th>
+                            <th><i class="fas fa-user"></i> אורח נוכחי</th>
+                            <th><i class="fas fa-clock"></i> זמן כניסה</th>
+                            <th><i class="fas fa-hourglass-half"></i> מחיר לשעה</th>
+                            <th><i class="fas fa-moon"></i> מחיר ללילה</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roomsTableBody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Guests Tab -->
+        <div id="guests" class="tab-content">
+            <div class="split-container">
+                <div class="table-container">
+                    <table id="guestsTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-id-card"></i> מזהה</th>
+                                <th><i class="fas fa-user"></i> שם</th>
+                                <th><i class="fas fa-phone"></i> טלפון</th>
+                                <th><i class="fas fa-passport"></i> תעודת זהות</th>
+                                <th><i class="fas fa-calendar"></i> תאריך רישום</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guestsTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="form-panel">
+                    <h3><i class="fas fa-user-plus"></i> פרטי אורח</h3>
+                    <form id="guestForm">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> שם:</label>
+                            <input type="text" id="guestName" required placeholder="הכנס שם מלא">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-phone"></i> טלפון:</label>
+                            <input type="tel" id="guestPhone" required placeholder="הכנס מספר טלפון">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-passport"></i> תעודת זהות:</label>
+                            <input type="text" id="guestId" required placeholder="הכנס מספר תעודת זהות">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> אימייל:</label>
+                            <input type="email" id="guestEmail" placeholder="הכנס כתובת אימייל">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-sticky-note"></i> הערות:</label>
+                            <textarea id="guestNotes" rows="3" placeholder="הכנס הערות נוספות"></textarea>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus"></i> הוסף אורח
+                            </button>
+                            <button type="button" class="btn btn-info" onclick="updateGuest()">
+                                <i class="fas fa-edit"></i> עדכן
+                            </button>
+                            <button type="button" class="btn btn-danger" onclick="deleteGuest()">
+                                <i class="fas fa-trash"></i> מחק
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reservations Tab -->
+        <div id="reservations" class="tab-content">
+            <div class="table-container">
+                <table id="reservationsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-id-card"></i> מזהה</th>
+                            <th><i class="fas fa-user"></i> שם אורח</th>
+                            <th><i class="fas fa-bed"></i> מספר חדר</th>
+                            <th><i class="fas fa-sign-in-alt"></i> זמן כניסה</th>
+                            <th><i class="fas fa-sign-out-alt"></i> זמן יציאה</th>
+                            <th><i class="fas fa-tag"></i> סוג הזמנה</th>
+                            <th><i class="fas fa-money-bill-wave"></i> סכום כולל</th>
+                            <th><i class="fas fa-check-circle"></i> שולם</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationsTableBody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Transactions Tab -->
+        <div id="transactions" class="tab-content">
+            <div class="summary-panel">
+                <div class="summary-item">
+                    <label><i class="fas fa-calendar-day"></i> סה״כ הכנסות היום:</label>
+                    <span id="dailyTotal">₪0</span>
+                </div>
+                <div class="summary-item">
+                    <label><i class="fas fa-calendar-alt"></i> סה״כ הכנסות החודש:</label>
+                    <span id="monthlyTotal">₪0</span>
+                </div>
+            </div>
+            <div class="table-container">
+                <table id="transactionsTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th><i class="fas fa-id-card"></i> מזהה</th>
+                            <th><i class="fas fa-tag"></i> סוג עסקה</th>
+                            <th><i class="fas fa-money-bill-wave"></i> סכום</th>
+                            <th><i class="fas fa-credit-card"></i> אמצעי תשלום</th>
+                            <th><i class="fas fa-info-circle"></i> תיאור</th>
+                            <th><i class="fas fa-calendar"></i> תאריך עסקה</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <!-- Data will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Diary Tab -->
+        <div id="diary" class="tab-content">
+            <div class="split-container">
+                <div class="table-container">
+                    <table id="diaryTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-id-card"></i> מזהה</th>
+                                <th><i class="fas fa-heading"></i> כותרת</th>
+                                <th><i class="fas fa-tag"></i> סוג</th>
+                                <th><i class="fas fa-exclamation-triangle"></i> עדיפות</th>
+                                <th><i class="fas fa-calendar"></i> תאריך</th>
+                                <th><i class="fas fa-check-circle"></i> הושלם</th>
+                            </tr>
+                        </thead>
+                        <tbody id="diaryTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="form-panel">
+                    <h3><i class="fas fa-plus"></i> רשומת יומן חדשה</h3>
+                    <form id="diaryForm">
+                        <div class="form-group">
+                            <label><i class="fas fa-heading"></i> כותרת:</label>
+                            <input type="text" id="diaryTitle" required placeholder="הכנס כותרת הרשומה">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-align-left"></i> תוכן:</label>
+                            <textarea id="diaryContent" rows="4" placeholder="הכנס תוכן הרשומה"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> סוג:</label>
+                            <select id="diaryType">
+                                <option value="כללי">כללי</option>
+                                <option value="אורח">אורח</option>
+                                <option value="תחזוקה">תחזוקה</option>
+                                <option value="כספי">כספי</option>
+                                <option value="צוות">צוות</option>
+                                <option value="ניקוי">ניקוי</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-exclamation-triangle"></i> עדיפות:</label>
+                            <select id="diaryPriority">
+                                <option value="נמוכה">נמוכה</option>
+                                <option value="בינונית" selected>בינונית</option>
+                                <option value="גבוהה">גבוהה</option>
+                                <option value="דחופה">דחופה</option>
+                            </select>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-plus"></i> הוסף רשומה
+                            </button>
+                            <button type="button" class="btn btn-info" onclick="completeDiaryEntry()">
+                                <i class="fas fa-check"></i> סמן כהושלם
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drinks Tab -->
+        <div id="drinks" class="tab-content">
+            <div class="split-container">
+                <div class="table-container">
+                    <table id="drinksTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-id-card"></i> מזהה</th>
+                                <th><i class="fas fa-glass-martini-alt"></i> שם</th>
+                                <th><i class="fas fa-tag"></i> מחיר</th>
+                                <th><i class="fas fa-layer-group"></i> קטגוריה</th>
+                                <th><i class="fas fa-boxes"></i> כמות במלאי</th>
+                                <th><i class="fas fa-check-circle"></i> זמין</th>
+                            </tr>
+                        </thead>
+                        <tbody id="drinksTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+                <div class="form-panel">
+                    <h3><i class="fas fa-shopping-cart"></i> מכירת משקאות</h3>
+                    <form id="drinkSaleForm">
+                        <div class="form-group">
+                            <label><i class="fas fa-glass-martini-alt"></i> משקה:</label>
+                            <select id="drinkSelect" required>
+                                <!-- Options will be loaded here -->
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-sort-numeric-up"></i> כמות:</label>
+                            <input type="number" id="drinkQuantity" min="1" max="100" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-calculator"></i> סה״כ:</label>
+                            <span id="drinkTotal">₪0</span>
+                        </div>
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-success">
+                                <i class="fas fa-shopping-cart"></i> מכור
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reports Tab -->
+        <div id="reports" class="tab-content">
+            <div class="reports-buttons">
+                <button class="btn btn-info" onclick="generateDailyReport()">
+                    <i class="fas fa-calendar-day"></i> דוח יומי
+                </button>
+                <button class="btn btn-info" onclick="generateMonthlyReport()">
+                    <i class="fas fa-calendar-alt"></i> דוח חודשי
+                </button>
+                <button class="btn btn-info" onclick="generateOccupancyReport()">
+                    <i class="fas fa-bed"></i> דוח תפוסה
+                </button>
+                <button class="btn btn-info" onclick="generateFinancialReport()">
+                    <i class="fas fa-chart-line"></i> דוח כספי
+                </button>
+            </div>
+            <div class="report-display">
+                <textarea id="reportText" readonly placeholder="דוחות יוצגו כאן..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="checkInModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-sign-in-alt"></i> צ'ק אין - Check In</h2>
+            <form id="checkInForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> שם אורח:</label>
+                    <input type="text" id="checkInGuestName" required placeholder="הכנס שם האורח">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> טלפון:</label>
+                    <input type="tel" id="checkInPhone" required placeholder="הכנס מספר טלפון">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-passport"></i> תעודת זהות:</label>
+                    <input type="text" id="checkInId" required placeholder="הכנס מספר תעודת זהות">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> אימייל:</label>
+                    <input type="email" id="checkInEmail" placeholder="הכנס כתובת אימייל">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-bed"></i> חדר:</label>
+                    <select id="checkInRoom" required>
+                        <!-- Options will be loaded here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> סוג הזמנה:</label>
+                    <select id="checkInType" required>
+                        <option value="שעה">שעה</option>
+                        <option value="לילה">לילה</option>
+                        <option value="מספר שעות">מספר שעות</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-sticky-note"></i> הערות:</label>
+                    <textarea id="checkInNotes" rows="3" placeholder="הכנס הערות נוספות"></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check"></i> צ'ק אין
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('checkInModal')">
+                        <i class="fas fa-times"></i> ביטול
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="checkOutModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-sign-out-alt"></i> צ'ק אאוט - Check Out</h2>
+            <form id="checkOutForm">
+                <div class="form-group">
+                    <label><i class="fas fa-bed"></i> חדר:</label>
+                    <select id="checkOutRoom" required>
+                        <!-- Options will be loaded here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> אורח:</label>
+                    <span id="checkOutGuestInfo">בחר חדר</span>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-clock"></i> זמן כניסה:</label>
+                    <span id="checkOutCheckInTime"></span>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-hourglass-half"></i> משך זמן:</label>
+                    <span id="checkOutDuration"></span>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-money-bill-wave"></i> סכום כולל:</label>
+                    <input type="text" id="checkOutAmount" required placeholder="הכנס סכום לתשלום">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-credit-card"></i> אמצעי תשלום:</label>
+                    <select id="checkOutPayment" required>
+                        <option value="מזומן">מזומן</option>
+                        <option value="כרטיס אשראי">כרטיס אשראי</option>
+                        <option value="העברה בנקאית">העברה בנקאית</option>
+                    </select>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fas fa-check"></i> צ'ק אאוט
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('checkOutModal')">
+                        <i class="fas fa-times"></i> ביטול
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="roomStatusModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2><i class="fas fa-cog"></i> ניהול סטטוס חדר</h2>
+            <form id="roomStatusForm">
+                <div class="form-group">
+                    <label><i class="fas fa-hashtag"></i> מספר חדר:</label>
+                    <span id="statusRoomNumber"></span>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-tag"></i> סטטוס נוכחי:</label>
+                    <span id="statusCurrentStatus"></span>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-edit"></i> סטטוס חדש:</label>
+                    <select id="statusNewStatus" required>
+                        <option value="זמין">זמין</option>
+                        <option value="תפוס">תפוס</option>
+                        <option value="ניקוי">ניקוי</option>
+                        <option value="תחזוקה">תחזוקה</option>
+                        <option value="לא בשימוש">לא בשימוש</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-sticky-note"></i> הערות:</label>
+                    <textarea id="statusNotes" rows="3" placeholder="הערות לגבי שינוי הסטטוס..."></textarea>
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check"></i> עדכן סטטוס
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('roomStatusModal')">
+                        <i class="fas fa-times"></i> ביטול
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="script2.js"></script>
+</body>
+</html>

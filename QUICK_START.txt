@@ -1,0 +1,23 @@
+🚀 QUICK START - מערכת ניהול מלון גרסת ווב
+===============================================
+
+1. DOUBLE-CLICK: LAUNCH_WEB_APP.bat
+   או / OR: Double-click index.html
+
+2. המערכת תיפתח בדפדפן ברירת המחדל שלך
+   The system will open in your default browser
+
+3. כל הפונקציות זמינות מיד:
+   All functions are available immediately:
+   - ניהול חדרים / Room Management
+   - צ'ק אין/אאוט / Check-in/out
+   - ניהול אורחים / Guest Management
+   - יומן / Diary
+   - משקאות / Drinks
+   - דוחות / Reports
+
+📁 כל הקבצים הנדרשים נמצאים בתיקייה זו
+All required files are in this folder
+
+✅ המערכת מוכנה לשימוש!
+The system is ready to use!
